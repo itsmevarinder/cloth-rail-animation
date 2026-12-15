@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#062f25">
+  <meta name="description" content="The HALVARD wardrobe. Six colours, one rail. Discover a considered edit of coats, jackets, shackets and knitwear.">
+  <title>HALVARD — The Emerald Rail</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/fonts/fraunces-400.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-400.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#rail">Skip to the rail</a>
+  <header class="header">
+    <div class="announcement"><span>Discover your next layer</span><span class="season">The autumn / winter edit</span></div>
+    <div class="navigation">
+      <nav aria-label="Collection" class="collection-nav">
+        <button class="nav-link active" data-filter="all" aria-pressed="true">The rail</button>
+        <button class="nav-link" data-filter="coats" aria-pressed="false">Outerwear</button>
+        <button class="nav-link" data-filter="shackets" aria-pressed="false">Shackets</button>
+        <button class="nav-link" data-filter="knitwear" aria-pressed="false">Knitwear</button>
+      </nav>
+      <a class="wordmark" href="#rail" aria-label="Halvard home"><span>HALVARD</span><small>OVERSHIRT STUDIO</small></a>
+      <div class="nav-actions">
+        <button class="icon-button" id="open-search" aria-label="Search the wardrobe"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.5 4.5"/></svg></button>
+        <button class="bag-button" id="open-bag" aria-label="Open bag, 0 items"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5.5 7.5h13l1.2 13h-15l.8-13Z"/><path d="M8.5 8V6a3.5 3.5 0 0 1 7 0v2"/></svg><span>Bag</span><small>0</small></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="room" id="rail" aria-label="HALVARD's mixed clothing rail" tabindex="-1">
+      <div class="velvet" aria-hidden="true"></div>
+      <div class="ambient" aria-hidden="true"></div>
+      <div class="beams" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="room-heading">
+        <div class="hero-copy"><p class="eyebrow">The Halvard wardrobe · Autumn / Winter</p><h1>Six colours, one rail.</h1></div>
+        <div class="edit-note"><span class="eyebrow">A considered collection</span><p>Coats. Jackets. Knitwear.</p><span class="edit-count">Nine pieces. Endless possibilities.</span></div>
+      </div>
+      <div class="rail-viewport" id="rail-viewport" tabindex="0" aria-label="Clothing rail. Swipe or use left and right arrow keys to explore.">
+        <div class="rail-world" id="rail-world">
+          <div class="rig" aria-hidden="true"><i class="rail-support left"></i><i class="rail-support right"></i><i class="mount left"></i><i class="mount right"></i><div class="gold-rod"><i class="glint glint-a"></i><i class="glint glint-b"></i><i class="glint glint-c"></i></div></div>
+          <div class="stage" id="stage"></div>
+          <div class="floor-shadows" id="floor-shadows" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="room-footer">
+        <div class="footer-left"><button class="explore-button" id="explore-edit">Explore the edit</button><span class="rail-hint">A wardrobe, well considered.</span></div>
+        <div class="palette" aria-label="Six wardrobe colours"><span class="palette-label">The palette</span><div id="colour-buttons" class="colour-buttons"></div></div>
+      </div>
+      <div class="mobile-rail-note" aria-hidden="true"><span></span>Swipe to discover<span></span></div>
+    </section>
+  </main>
+  <dialog id="product-dialog" class="product-dialog" aria-labelledby="product-name">
+    <button class="close-button" data-close aria-label="Close garment preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <div class="product-image-room"><div class="preview-rod" aria-hidden="true"></div><img id="product-image" alt=""></div>
+    <div class="product-information"><p class="eyebrow dark">The Halvard wardrobe</p><h2 id="product-name"></h2><p class="product-colour" id="product-colour"></p><p class="product-price" id="product-price"></p><p class="product-description" id="product-description"></p><div class="product-detail"><span>Collection</span><b id="product-category"></b></div><button class="return-button" data-close>Back to the rail</button></div>
+  </dialog>
+  <dialog id="search-dialog" class="search-dialog" aria-labelledby="search-title">
+    <button class="close-button" data-close aria-label="Close wardrobe search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <p class="eyebrow dark">The Halvard wardrobe</p><h2 id="search-title">Find your next layer.</h2><label class="search-label" for="wardrobe-search">Search the collection</label><input type="search" id="wardrobe-search" placeholder="Try coat, cardigan or olive…" autocomplete="off"><div id="search-results" class="search-results" aria-live="polite"></div>
+  </dialog>
+  <dialog id="bag-dialog" class="bag-dialog" aria-labelledby="bag-title">
+    <button class="close-button" data-close aria-label="Close bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><p class="eyebrow dark">Your wardrobe, in the making</p><h2 id="bag-title">Your bag is empty.</h2><button class="return-button" data-close>Explore the rail</button>
+  </dialog>
+</body>
+</html>
